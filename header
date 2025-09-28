@@ -1,0 +1,21 @@
+---
+title: emacs+AI
+description: chatGPT, emacs
+layout: '../../../layouts/BaseLayout.astro'
+sidebar:
+ order:
+ badge:
+  text: new
+  variant: tip
+---
+import {
+         Box, RedBox, WhiteBox, MemoBox, 
+         CodeTitle, TimeStamp,
+         TwoColumn, Left, Right,
+         Indent,StandardStyle} from '../../../components/';
+         
+<StandardStyle />
+
+##### TODOs
+
+ - [x] nothing

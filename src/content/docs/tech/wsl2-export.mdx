@@ -1,0 +1,62 @@
+---
+title: wsl2をtarしてexport、importして他のドライブでwsl2をそのまま動かす
+description: chatGPT, emacs
+layout: '../../../layouts/BaseLayout.astro'
+---
+
+import {
+         Box, RedBox, WhiteBox, MemoBox, 
+         CodeTitle, TimeStamp,
+         TwoColumn, Left, Right,
+         Indent,StandardStyle} from '../../../components/';
+         
+<StandardStyle />
+
+
+
+## 目的
+* WSL2環境の肥大を24TB側で吸収し、Cドライブ容量の逼迫を回避
+* JavaScript/TypeScript/Vite/npm 由来の大量ファイルを気にせず運用可能にする
+## 手段
+* `wsl --export / --import` を用いて D ドライブに環境を再配置
+* 新しいディストリ名（例: `Ubuntu-D`）で併存運用
+* 既定ディストリを D 側に切り替えて常用
+## コマンドライン（PowerShell、手順省略なし）
+### 1. 現状確認と停止
+```text
+wsl -l -v
+wsl --shutdown
+```
+### 2. エクスポート先とインポート先の作成
+```text
+New-Item -ItemType Directory -Force D:\backup
+New-Item -ItemType Directory -Force D:\WSL\Ubuntu-D
+```
+### 3. ディストリのエクスポート（C:側 → tar）
+```text
+wsl --export "Ubuntu" "D:\backup\ubuntu.tar"
+```
+### 4. D: へ新規名でインポート（併存）
+```text
+wsl --import "Ubuntu-D" "D:\WSL\Ubuntu-D" "D:\backup\ubuntu.tar" --version 2
+```
+### 5. 登録と動作の確認
+```text
+wsl -l -v
+wsl -d Ubuntu-D -- cat /etc/os-release
+```
+### 6. 既定ディストリを D 側へ設定
+```text
+wsl --set-default "Ubuntu-D"
+```
+### 7. 以後の起動例
+```text
+wsl            # 既定の Ubuntu-D で起動
+wsl -d Ubuntu  # 非常用のC側を個別起動
+```
+### 8. ユーザー設定の確認・調整
+```text
+wsl -d Ubuntu-D -- whoami
+```
+* 出力が `root` の場合、通常ユーザーではなく root がデフォルトになっている
+* 期待するユーザーでない場合は `/etc/wsl.conf` を編集して `[user] default=ユーザー名` を追記し、`wsl --shutdown` 後に再起動することで修正可能

@@ -1,0 +1,92 @@
+ - [x] glslViewerバイナリが動いてない、make installできない(普通に動いた）
+ - [x] styleが膨れ上がった。BasicLayoutに入れられるものを明確にして調整する(StandardStyleというコンポーネントを作ってdivでスタイルを挟んだらうごいた！！TimeStampコンポーネントも含めた！)
+ - [x] さらに改善を加えようとコンポーネントディレクトリのindex.jsのバレルパターンを試したが動いていない(動いた。index.jsxファイルでdefault exportとexportの書き方が違うのでエラーだった。でも、*.astroファイルはexport/importはバレルではやはりできてない）[2025/03/19]
+ - [ ] ~/astro/src/sidebar.jsの考え方をまとめる。mdx/sidebar.mdxというファイルにまとめようかな
+ - [ ] clamp()とか、基本関数をきちんと理解する。どうやって記憶するか、記憶の仕方から考える
+ - [ ] glslでテクスチャでのデータ渡し。
+   - display=noneのcanvasを作る
+   - JSONでデータを作る
+   - ctx.putImageData() または ctx.fillRect() で float→RGBA変換されたデータを書き込む
+   - canvas.toBlob() や canvas.transferToImageBitmap() などで GPU に渡
+   - Three.js / raw WebGL において new THREE.Texture(canvas) や gl.texImage2D(...) でアップロード
+   - GLSLから sampler2D で uv = vec2(sdfID + 0.5 / texWidth, row) のように参照
+ - sdf static
+   - 点光源バリエーション
+     - [ ] 減衰曲線複数タイプ
+     - [ ] 減衰曲線カスタムタイプ
+     - [ ] softShadow for 点光源
+     - [ ] softShadow for 面光源
+     - [ ] sceneSDF返却値の拡張版を実装(ID, normal, etc)
+     - [ ] 透明度を導入
+     - [ ] リフレクション
+     - [ ] リフラクション(refraction)/屈折
+   - 各種反射モデルバリエーション
+   - [ ] 複数点光源
+   - [ ] 環境光
+ - art
+   - [ ] g-sandbox/pingpong/boudsの整理、二つのマテリアルをどう使うのか？しかもpingpongバッファ。新しいテクニックだ！
+     - [ ] webgl2十1の差とか議論したが理解していないのでまとめる必要がある。
+   - [ ] 新しい表現/彫刻アニメーション実装
+   - [ ] 新しい表現/曇りガラス表現
+   - [ ] [泥](/art/mud/)
+   - [ ] webRTC/audio/FFT
+   - [ ] dum break
+   - [ ] transformを全部整理
+ - [ ] finkの法則
+ - [ ] 拡散方程式
+ - [ ] 水面に映った文字が水の揺れで壊れてゆく。これを逆にすれば、ロゴ表現にできる
+   - [ ] 完了させる
+ - [ ] Three.js
+   - [ ] [マテリアル](/three/material/)
+     - [ ] 環境マッピングをまとめる
+     - [ ] lineMaterial
+   - [ ] [テクスチャマッピング](three/texture_advanced/)
+   - [ ] [シェーダーパス](/glsl/shader-pass/)
+ - [ ] glsl
+   - [ ] [vertex shader](typical-vertex-shader/)の読み込み理解要約
+   - [ ] 基本テクニックのまとめ
+     - [ ] double buffering     
+     - [ ] data texture
+     - [ ] render target
+   - [ ] [shader mapping](/glsl/shader-and-mapping/)
+ - [ ] 偏微分・流束   
+   - [ ] convective flux+diffusive flux = total fluxの理解とメモ作成
+   - [ ] 質量流束、熱流束、運動量流束について理解する
+ - [ ] gsap
+   - [x] 学習目次
+   - [ ] 5.4まで学習する
+ - [ ] networking.mdx[2025/3/30開始]
+   - [x] OSC確認(不要になった）[2025/3/30]
+   - [x] Bluetooth LE/MIDIを試したので実験結果は遅くてダメ。詳細は残さない
+   - [ ] rtpMIDIまとめ(art/misc.mdx)
+ - [ ] 点と線
+   - [ ] MIDIイベントをどうやってスコアにマップさせるかの考察
+   - 特定の時間間隔の時にMIDI/target,behavior,prmを紐づけるか？JSONを利用してスコアを書くか？
+   - gsapとの関連も考えるとどこまでをJSONに持つか
+   - ch16ではカメラアニメーションで他のチャネルでは全般のアニメーションを指定するか？とか
+   - 背景はch16?ch15?何を対応させるか？とか
+ - g-sandbox
+   - uzu01
+     - [x] プログラム&ドキュメンテーション
+     - [ ] glslコードへのパラメータ伝搬ができるUI表示非表示のパタンを再利用をライブラリ化
+   - [ ] fluid01
+     - [ ] 解析
+     - [ ] program & documentation
+ - [ ] RUST
+ - [ ] RenderPass/full screen squad
+ - [ ] 泥/分子動力学
+   - [ ] [分子動力学テキスト](/algorithm/molecular_dynamics_text/)
+     - [x] 目次作成
+     - [ ] 中身を埋める
+     - [ ] [分子動力学の理解する目的の式](/algorithm/molecular_dynamics/)
+ - [ ] 熱力学
+   - [ ] ボルツマン定数を、微視的状態とエントロピーから導くメモをここか紙に作る
+   - [ ] エントロピー、エンタルピー、等を数式的に理解
+ - [ ] 流体力学
+   - [ ] オイラー保存形式勉強中
+   - [ ] ガウスの発散定理を通して理解する
+   - [ ] 物質微分微分連鎖律を通して理解する
+   - [ ] [せん断層の数値解析](/algorithm/eno/)
+   - [ ] 流体の保存則に基づく数値解法
+   - [ ] ナビエストークスに戻る、ドキュメント作成
+ 
